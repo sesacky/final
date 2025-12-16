@@ -1,0 +1,373 @@
+/* -------------------------------------------------
+   css/style.css - 楽曲プロモーション版 (Sticky Audio Player適用済み)
+   
+   ------------------------------------------------- */
+
+/* =================================================
+   1. 変数とベーススタイル
+   ================================================= */
+:root{
+  --accent: #d99157;       
+  --accent-light: #e6b68b;  
+  --text: #2c2c2c;          
+  --bg-sub: #fdfaf7;     
+  --bg-main: #ffffff;
+  --max-width: 1080px;
+  /* 季節のグラデーションを微細に調整 */
+  --grad-start: #fff8f0;    /* 暖かいオフホワイト */
+  --grad-end: #f5f0ed;      /* わずかに暗いオフホワイト */
+}
+
+/* Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans JP', 'Helvetica Neue', sans-serif;
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+   background: url("paper.jpg") repeat;
+  background-size: 600px;
+}
+
+.wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+
+/* =================================================
+   2. ヘッダー (Header)
+   ================================================= */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 4%;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 20; /* プレイヤーより高いz-index */
+}
+
+.site-title a {
+  font-family: 'Merriweather', serif;
+  font-size: 24px;
+  letter-spacing: 1.5px;
+  color: var(--text);
+  font-weight: 300;
+}
+
+.site-title .en {
+  font-size: 0.65rem;
+  color: #888;
+  margin-left: 5px;
+}
+
+#header nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#header nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  text-transform: uppercase;
+}
+
+#header nav a:hover {
+  color: var(--accent);
+}
+
+/* =================================================
+   3. オーディオプレイヤー (Sticky)
+   ================================================= */
+#audio-player {
+  
+  position: sticky; 
+  top: 76px; 
+  z-index: 15; 
+
+  text-align: center;
+  padding: 10px 0; 
+  background-color: var(--bg-main); 
+  border-bottom: 1px solid #ddd;
+}
+
+.audio-caption {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 5px; 
+}
+
+#audio-player audio {
+  width: 100%;
+  max-width: 550px;
+  height: 35px; /* 高さを少し減らす */
+}
+
+
+/* =================================================
+   4. メインビジュアル (Main Visual)
+   ================================================= */
+#mainvisual {
+  position: relative;
+  height: 60vh;
+  min-height: 350px;
+  overflow: hidden;
+  margin-top: 20px; 
+  margin-bottom: 60px;
+}
+
+#mainvisual video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+}
+
+/* オーバーレイテキスト */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-align: center;
+  z-index: 5;
+}
+
+.overlay-text p {
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.overlay-text h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 4.5rem;
+    font-weight: 300;
+    margin: 0;
+    line-height: 1;
+    
+    white-space: nowrap;       
+    overflow: hidden;           
+    text-overflow: ellipsis;    
+    
+}
+
+/* =================================================
+   5. コンテンツセクション (Final Code / Lyrics)
+   ================================================= */
+.section-title {
+  font-family: 'Merriweather', serif;
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 60px;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+
+#final-code {
+  padding: 80px 0;
+  background: transparent;
+  }
+
+
+#final-code .content {
+  display: flex;
+  gap: 60px;
+  align-items: stretch;
+}
+
+#final-code .image-box {
+  width: 40%;
+  border-radius: 6px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+
+  /* ここがポイント */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex: 1;
+}
+
+
+
+#final-code .text {
+  width: 60%;
+  padding-top: 10px;
+}
+
+.content-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 30px;
+}
+
+/* 歌詞ブロック */
+.lyric-block {
+  margin-bottom: 25px;
+  line-height: 2;
+  font-size: 16px;
+  padding: 0;
+}
+
+
+
+/* キーワード強調 */
+.keyword {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 最後のメッセージ */
+.final-line {
+  font-style: italic;
+  color: #777;
+  padding-top: 25px;
+  margin-top: 40px;
+}
+
+/* =================================================
+   6. スペシャルサンクス (Credits)
+   ================================================= */
+
+ #credits {
+  padding: 100px 0; /* 前後のセクションと同じ量にする */
+  text-align: center;
+  background: transparent;
+  margin: 0; 
+   
+  display: block;
+  width: 100%;
+   margin-left: auto;
+  margin-right: auto;
+text-align: center;
+}
+
+.thanks-content {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  font-size: 17px;
+}
+
+.signature {
+  font-style: italic;
+  font-weight: 500;
+  color: #777;
+  margin-top: 40px;
+  display: block;
+  font-size: 14px;
+}
+
+/* =================================================
+   7. フッター (Footer)
+   ================================================= */
+#footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 13px;
+  color: #fff;
+  background-color: #333;
+}
+
+
+/* =================================================
+   8. レスポンシブデザイン (Mobile)
+   ================================================= */
+@media (max-width: 880px) {
+  
+  /* ヘッダーのトップ位置を調整 */
+  #audio-player {
+    top: 66px; /* モバイルでのヘッダー高さに合わせる */
+  }
+
+  /* メインビジュアル */
+  #mainvisual {
+    height: 40vh;
+    min-height: 250px;
+    margin-top: 10px; 
+  }
+  
+  .overlay-text h2 {
+      font-size: 2.5rem;
+  }
+
+  /* コンテンツ */
+  #final-code .content {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+ 
+ #final-code .image-box {
+    width: 100%;
+    height: 220px; /* スマホで画像が見える最低限の高さ */
+    order: 2;
+  }
+  #final-code .text {
+    width: 100%;
+    order: 1;
+    padding-top: 0;
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+    /* ヘッダーナビゲーションの非表示 */
+    #header nav {
+        display: none;
+    }
+
+    /* 768px以下でスペシャルサンクスを調整*/
+    #credits .section-title,
+    #credits .thanks-content {
+        display: none;
+    }
+
+    /* 署名（.signature）を残すための調整 */
+    #credits {
+        padding: 40px 0;
+    }
+   .signature .hyphen {
+        display: none; 
+    }
+
+    .signature .artist-info {
+        display: block; /* これで改行 */
+    }
+
+    /
+    #credits .signature {
+        margin-top: 0;
+        margin-bottom: 40px;
+    }
+    
+}
